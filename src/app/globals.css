@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* Tokens do visual "DPE Estudos — Claro" (Stitch, 17/12): claro, Poppins, verde da Defensoria (#15803d) */
+@theme {
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #0f172a;
+  --color-primary-container: #15803d;
+  --color-primary-soft: #dcfce7;
+  --color-accent: #15803d;
+  --color-accent-bright: #4ade80;
+  --color-accent-deep: #166534;
+  --color-gold: #f59e0b;
+  --color-gold-deep: #d97706;
+  --color-surface: #e2e8f0;
+  --color-surface-low: #f1f5f9;
+  --color-on-surface: #0f172a;
+  --color-on-surface-variant: #475569;
+  --color-outline: #94a3b8;
+  --color-outline-variant: #cbd5e1;
+  --color-line: #e2e8f0;
+  --color-error: #dc2626;
+  --color-error-container: #fee2e2;
+  --color-ok: #22c55e;
+  --color-roxo: #8b5cf6;
+  --color-ambar: #f59e0b;
+  --color-azul: #3b82f6;
+  --color-verde: #22c55e;
+}
+
+body { font-family: var(--font-sans); }
+
+
+@layer components {
+  .card { @apply bg-white rounded-xl border border-line p-5 md:p-6; }
+  .input { @apply w-full rounded-lg border border-outline-variant bg-white px-3 py-2 text-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20; }
+  .label { @apply block text-xs font-medium text-on-surface-variant mb-1.5; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white hover:bg-accent-deep active:scale-[.97] disabled:opacity-50 transition-all; }
+  .btn-sec { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-surface-low/60 px-3.5 py-2 text-sm font-medium text-on-surface hover:bg-surface-low hover:border-outline-variant disabled:opacity-50 transition-colors; }
+  .chip { @apply px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-colors; }
+  .chip-on { @apply bg-accent text-white border-accent; }
+  .chip-off { @apply bg-white text-on-surface-variant border-line hover:bg-surface-low; }
+  .h1 { @apply text-2xl leading-8 font-bold tracking-tight text-on-surface; }
+  .h2 { @apply text-base leading-6 font-semibold text-on-surface; }
+  .sub { @apply text-sm text-on-surface-variant mt-1 mb-6; }
+  .metric { @apply text-[28px] leading-9 font-bold tracking-tight text-on-surface; font-variant-numeric: tabular-nums; }
+  .pill { @apply px-2 py-0.5 rounded-md text-[11px] font-semibold; }
+  .num { font-variant-numeric: tabular-nums; }
+  .barra { @apply h-2 rounded-full bg-line overflow-hidden; }
+  .barra > div { @apply h-full rounded-full bg-accent; }
+  .icone-q { @apply w-10 h-10 rounded-lg grid place-items-center text-white shrink-0; }
+}
